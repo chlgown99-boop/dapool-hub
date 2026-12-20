@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종합 기출 CBT &amp; 무료 도구 허브 입구 (아임웹 /hub 코드 위젯용)</title>
+<style>
+.imh-wrap{max-width:1120px;margin:0 auto;padding:24px 16px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","PingFang SC",sans-serif;color:#111827;box-sizing:border-box}
+.imh-wrap *{box-sizing:border-box}
+.imh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.imh-title{margin:0;font-size:24px;font-weight:800;letter-spacing:-.4px}
+.imh-sub{margin:4px 0 0;font-size:14px;color:#6b7280}
+.imh-lang{border:1px solid #d1d5db;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;background:#fff;cursor:pointer}
+.imh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.imh-card{display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.imh-card:hover{transform:translateY(-2px);border-color:#2563eb;box-shadow:0 10px 24px rgba(15,23,42,.06)}
+.imh-tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#eff6ff;color:#1d4ed8;margin-bottom:10px}
+.imh-tag.teal{background:#f0fdfa;color:#0f766e}
+.imh-tag.amber{background:#fffbeb;color:#b45309}
+.imh-tag.purple{background:#f5f3ff;color:#6d28d9}
+.imh-card h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.imh-card p{margin:0 0 14px;font-size:13.5px;color:#4b5563;line-height:1.5}
+.imh-go{font-size:13px;font-weight:700;color:#2563eb}
+.imh-contact{margin-top:20px;padding:12px 16px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:#4b5563}
+.imh-contact a{color:#1d4ed8;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<!-- 아임웹 /hub 페이지 [코드 위젯]에 아래 내용을 그대로 붙여넣고, HUB_BASE와 CONTACT_EMAIL만 본인 값으로 바꾸세요 -->
+<div class="imh-wrap" id="imhRoot">
+  <div class="imh-top">
+    <div>
+      <h2 class="imh-title" id="imhTitle">AI Hub</h2>
+      <p class="imh-sub" id="imhSub">시험 준비부터 일상 계산까지, 가입 없이 바로 이용하세요.</p>
+    </div>
+    <select class="imh-lang" id="imhLang" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="zh">简体中文</option>
+    </select>
+  </div>
+
+  <div class="imh-grid" id="imhGrid"></div>
+
+  <div class="imh-contact">
+    <span id="imhNote">광고·제휴 및 문항 오류 제보</span>
+    <a id="imhMail" href="mailto:chlgown99@naver.com">chlgown99@naver.com</a>
+  </div>
+</div>
+
+<script>
+// 본인 GitHub Pages 주소와 연락 이메일만 수정하세요
+const HUB_BASE = "https://hub.ai-insurance.co.kr";
+const CONTACT_EMAIL = "chlgown99@naver.com";
+
+const IMH_DATA = {
+  ko: {
+    title: "AI Hub",
+    sub: "시험 준비부터 일상 계산까지, 가입 없이 바로 이용하세요.",
+    note: "광고·제휴 및 기출 문항 오류 제보",
+    go: "바로 이동 →",
+    cards: [
+      { tag: "CBT 문제은행", cls: "", h: "운전면허 학과시험 CBT (한·영·중)", p: "도로교통공단 공개 문제은행 기반 모의고사, 문항별 해설, OMR 및 오답노트.", path: "/cbt/driver-ko/index.html" },
+      { tag: "공무원·자격증", cls: "teal", h: "공무원 · 국가자격증 기출 CBT", p: "인사혁신처 등 공공 기출 PDF 기반 과목별 모의고사 및 개별 문항 해설.", path: "/cbt/ins-life-damage-3rd/index.html" },
+      { tag: "10,000+ 기능", cls: "amber", h: "실생활 · 금융 · 글로벌 도구 전체", p: "연봉·시차·사이즈·비자사진·반려동물·임신주수·엑셀 등 10개 카테고리 전체 허브.", path: "/index.html" },
+      { tag: "해외 K-의료", cls: "purple", h: "2026 한국 건강검진·피부·성형 안내", p: "영어·중국어 해외환자용 2026 비용 범위, 체류기간 및 부가세 변경 안내.", path: "/kmedical/index.html" }
+    ]
+  },
+  en: {
+    title: "Free Exam CBT & Global Utility Hub",
+    sub: "Direct access to Korean driving exam CBT (EN/ZH/KO), 10,000+ everyday tools, and 2026 K-Medical guides.",
+    note: "Advertising, partnerships & error reports",
+    go: "Open Now →",
+    cards: [
+      { tag: "DRIVING CBT", cls: "", h: "Korean Driving License CBT (English)", p: "Practice official-style driving questions with instant grading and explanations.", path: "/cbt/driver-en/index.html" },
+      { tag: "PUBLIC EXAMS", cls: "teal", h: "Public Exam & Study Drills", p: "Exam timers, infinite mental math drills, and public-domain CBT sets.", path: "/cbt/ins-life-damage-3rd/index.html" },
+      { tag: "10,000+ TOOLS", cls: "amber", h: "All Global Converters & Calculators", p: "World time zones, KR/US/EU/CN sizing, Hangul stamps, visa photo specs & more.", path: "/index.html" },
+      { tag: "K-MEDICAL", cls: "purple", h: "2026 Korea Medical Cost & Stay Guide", p: "Checkup, dermatology, dental & surgery cost ranges plus 2026 VAT update.", path: "/kmedical/index.html" }
+    ]
+  },
+  zh: {
+    title: "免费公开题库 CBT 与实用工具入口",
+    sub: "直达韩国驾照中文刷题、10,000+ 跨境生活工具及 2026 赴韩体检医美费用指南。",
+    note: "广告合作与题库纠错联系邮箱",
+    go: "立即进入 →",
+    cards: [
+      { tag: "驾照刷题", cls: "", h: "韩国驾照笔试中文 CBT 题库", p: "按韩国官方公开题库整理的在线模拟刷题、即时判分与中文解析。", path: "/cbt/driver-zh/index.html" },
+      { tag: "公开题库", cls: "teal", h: "综合考试计时与速算练习", p: "支持公开题库在线刷题、错题本记录与无限速算训练。", path: "/cbt/ins-life-damage-3rd/index.html" },
+      { tag: "10,000+ 工具", cls: "amber", h: "全球时差·尺码·签证照·韩文印章", p: "免登录本地运行，覆盖时差、鞋码、证件照裁剪与生活换算工具。", path: "/index.html" },
+      { tag: "赴韩医美", cls: "purple", h: "2026 韩国体检/皮肤科/整形指南", p: "含2026取消美容退税说明、参考预算与建议停留天数。", path: "/kmedical/index.html" }
+    ]
+  }
+};
+
+function renderImh(lg){
+  const d = IMH_DATA[lg] || IMH_DATA.ko;
+  document.getElementById("imhTitle").textContent = d.title;
+  document.getElementById("imhSub").textContent = d.sub;
+  document.getElementById("imhNote").textContent = d.note;
+  const ml = document.getElementById("imhMail");
+  ml.href = "mailto:" + CONTACT_EMAIL;
+  ml.textContent = CONTACT_EMAIL;
+  const g = document.getElementById("imhGrid");
+  g.innerHTML = d.cards.map(c => `
+    <a class="imh-card" href="${HUB_BASE}${c.path}" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="imh-tag ${c.cls}">${c.tag}</span>
+        <h3>${c.h}</h3>
+        <p>${c.p}</p>
+      </div>
+      <span class="imh-go">${d.go}</span>
+    </a>`).join("");
+}
+
+document.getElementById("imhLang").addEventListener("change", e => renderImh(e.target.value));
+renderImh("ko");
+</script>
+</body>
+</html>
