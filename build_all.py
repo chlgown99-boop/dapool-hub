@@ -90,6 +90,16 @@ input,select{padding:9px 11px;border-radius:8px;border:1px solid #cbd5e1;font-si
 .contact-bar{max-width:980px;margin:0 auto 28px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
 .contact-bar a{color:var(--brand);font-weight:700}
 canvas{max-width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+
+/* Stripe/Mercury Fintech Polish (from awesome-design-md) */
+:root{--ink:#0A2540;--bg:#F6F9FC;--card:#FFFFFF;--line:#E3E8EE;--pri:#2563EB;--muted:#425466}
+body{background:var(--bg);color:var(--ink);font-feature-settings:"tnum" 1;font-variant-numeric:tabular-nums}
+.top{background:#0B1120;color:#F8FAFC;border-bottom:1px solid #1E293B}
+.top a,.top strong{color:#F8FAFC}
+.card{border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(10,37,64,.04)}
+.tile{border-radius:12px;border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-2px);border-color:#CBD5E1;box-shadow:0 8px 20px rgba(10,37,64,.08)}
+.kpi-val,td,th{font-variant-numeric:tabular-nums}
 """
 
 BUILTIN_EXAMS = [
@@ -457,7 +467,7 @@ def render_trust_and_kmed_pages(cfg: dict) -> List[str]:
     # K-Medical EN/ZH guide
     kd = OUT_DIR / "kmedical"
     kd.mkdir(parents=True, exist_ok=True)
-    khtml = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 Korea Medical Cost &amp; Recovery Guide (EN / 中文)</title><style>{CSS}</style></head><body><div class="top"><div class="top-nav"><a href="../index.html">← Hub</a><span>2026 K-Medical (EN/中文)</span></div></div><main><div class="ad-container" data-slot="top"></div><article class="card"><span class="badge">2026 VERIFIED · VAT POLICY UPDATED</span><h1>2026 South Korea Medical Cost &amp; Stay Guide</h1><p><strong>2026 Tax Update:</strong> South Korea's 10% cosmetic medical VAT refund for foreign tourists ended on Dec 31, 2025. (2026最新提示：韩国针对外国游客的医美10%退税已于2025年12月31日结束。)</p><div class="grid"><div class="tile"><strong>Health Checkup / 体检</strong><p>$500–$1,500 · Stay 1–2d</p></div><div class="tile"><strong>Dermatology / 皮肤科</strong><p>$100–$3,500 · Stay 3–5d</p></div><div class="tile"><strong>Dental Implant / 种植牙</strong><p>$800–$1,500/tooth · Stay 5–7d</p></div><div class="tile"><strong>Rhinoplasty / 鼻综合</strong><p>$3,000–$7,000 · Stay 7–14d</p></div></div></article><div class="ad-container" data-slot="bottom"></div></main>{contact_bar(cfg, "en", "../")}<script src="../assets/ads-config.js" defer></script></body></html>"""
+    khtml = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 Korea Medical Cost &amp; Recovery Guide (EN / 中文)</title><style>{CSS}</style></head><body><div class="top"><div class="top-nav"><a href="../index.html">← Hub</a><span>2026 K-Medical (EN/中文)</span></div></div><main><div class="ad-container" data-slot="top"></div><article class="card"><span class="badge">2026 VERIFIED · VAT POLICY UPDATED</span><h1>2026 South Korea Medical Cost &amp; Stay Guide</h1><p><strong>2026 Tax Update:</strong> South Korea's 10% cosmetic medical VAT refund for foreign tourists ended on Dec 31, 2025. (2026最新提示：韩国针对外国游客的医美10%退税已于2025年12月31日结束。)</p><div class="grid"><div class="tile"><strong>Health Checkup / 体检</strong><p>$500–$1,500 · Stay 1–2d</p></div><div class="tile"><strong>Dermatology / 皮肤科</strong><p>$100–$3,500 · Stay 3–5d</p></div><div class="tile"><strong>Dental Implant / 种植牙</strong><p>$800–$1,500/tooth · Stay 5–7d</p></div><div class="tile"><strong>Rhinoplasty / 鼻综合</strong><p>$3,000–$7,000 · Stay 7–14d</p></div></div></article><div class="ad-container" data-slot="bottom"></div></main>{contact_bar(cfg, "en", "../")}<script>window.__dapoolSpeak=function(){{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const t=(document.querySelector("h1")?.textContent||"")+". "+(document.querySelector("article p")?.textContent||"");const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";window.speechSynthesis.speak(u);}};window.__dapoolShare=function(){{const txt="[다풀 DaPool] "+(document.querySelector("h1")?.textContent||document.title)+"\n"+location.href;if(navigator.clipboard){{navigator.clipboard.writeText(txt);}}else{{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}}}};window.addEventListener("error",function(){{}});</script><script src="../assets/ads-config.js" defer></script></body></html>"""
     (kd / "index.html").write_text(khtml, encoding="utf-8")
     urls.append("kmedical/index.html")
     return urls
@@ -522,7 +532,7 @@ MEDICAL_BEAUTY_PAGES = [
     ("global/travel-kr.html", "global", "2026 방한 택스리펀 · 교통카드 · 환전 가이드", "인천공항~서울 이동, 일반 쇼핑 택스리펀 및 긴급 연락처 안내."),
 ]
 
-def render_medical_beauty_and_cats(exams: List[dict], by_cat: Dict[str, List[dict]], cfg: dict) -> List[str]:
+def render_medical_beauty_and_cats(exams: List[dict], by_cat: Dict[str, List[dict]], cfg: dict, extra_specs: List[dict] = None, instant_tools: List[tuple] = None) -> List[str]:
     rels = []
     # Level-3 Medical/Beauty/Global guide pages
     for rel, bcat, title, summary in MEDICAL_BEAUTY_PAGES:
@@ -533,7 +543,7 @@ def render_medical_beauty_and_cats(exams: List[dict], by_cat: Dict[str, List[dic
 <main><div class="ad-container" data-slot="top"></div>
 <article class="card"><span class="badge">{esc(bcat.upper())}</span><h1>{esc(title)}</h1><p>{esc(summary)}</p>
 <div class="kpi"><div class="kpi-sub">※ 본 페이지는 2026년 기준 일반 참고 정보이며, 제휴 및 배너 문의는 {esc(cfg.get("contact_email",""))}로 연락해 주세요.</div></div>
-<div class="links"><a href="../cat/{esc(bcat)}.html">← 같은 카테고리 전체 보기</a><a href="../index.html">홈으로</a></div>
+<div class="links"><button type="button" class="btn" onclick="window.__dapoolSpeak && window.__dapoolSpeak()">🔊 음성 브리핑</button><button type="button" class="btn" onclick="window.__dapoolShare && window.__dapoolShare()">📋 카톡 공유 복사</button><a href="../cat/{esc(bcat)}.html">← 같은 카테고리 전체 보기</a><a href="../index.html">홈으로</a></div>
 </article><div class="ad-container" data-slot="bottom"></div></main>{contact_bar(cfg, "ko", "../")}<script src="../assets/ads-config.js" defer></script></body></html>"""
         p.write_text(h, encoding="utf-8")
         rels.append(rel)
@@ -550,12 +560,34 @@ def render_medical_beauty_and_cats(exams: List[dict], by_cat: Dict[str, List[dic
         (cat_dir / f"{slug}.html").write_text(h, encoding="utf-8")
         rels.append(f"cat/{slug}.html")
 
-    make_cat_page("exams", "시험·자격증 CBT", "12개 분야 110+ 종목 무료 기출·예상 모의고사", "".join(f'<a class="tile" href="../cbt/{esc(e["slug"])}/index.html"><span class="badge">{esc(e.get("category","CBT"))} · {len(e["questions"])}문항</span><h3>{esc(e["title"])}</h3></a>' for e in exams))
+    extra_specs = extra_specs or []
+    instant_tools = instant_tools or []
+    loan_specs = [s for s in extra_specs if s["rel_path"].startswith("loan/")]
+    realtor_specs = [s for s in extra_specs if s["rel_path"].startswith("realtor/")]
+    bmi_specs = [s for s in extra_specs if s["rel_path"].startswith("health/")]
+
+    make_cat_page("exams", "시험·자격증 CBT", f"12개 분야 {len(exams)}개 종목 무료 기출·예상 모의고사", "".join(f'<a class="tile" href="../cbt/{esc(e["slug"])}/index.html"><span class="badge">{esc(e.get("category","CBT"))} · {len(e["questions"])}문항</span><h3>{esc(e["title"])}</h3></a>' for e in exams))
+
     fin_cats = [c for c in pseo_engine.CATEGORIES if c[0] in ("salary", "excel_career", "study") and by_cat.get(c[0])]
-    make_cat_page("finance", "금융·세무·실무 계산기", "연봉·4대보험·세무·엑셀·NCS 실무 계산 도구", "".join(f'<a class="tile" href="../{esc(by_cat[c[0]][0]["rel_path"])}"><span class="badge">{len(by_cat[c[0]]):,} pages</span><h3>{esc(c[1])}</h3></a>' for c in fin_cats))
+    fin_tiles = "".join(f'<a class="tile" href="../{esc(by_cat[c[0]][0]["rel_path"])}"><span class="badge">{len(by_cat[c[0]]):,} pages</span><h3>{esc(c[1])}</h3></a>' for c in fin_cats)
+    if loan_specs:
+        fin_tiles += f'<a class="tile" href="../{esc(loan_specs[0]["rel_path"])}"><span class="badge">{len(loan_specs):,} pages</span><h3>대출이자 · 원리금균등 상환 계산기</h3></a>'
+    if realtor_specs:
+        fin_tiles += f'<a class="tile" href="../{esc(realtor_specs[0]["rel_path"])}"><span class="badge">{len(realtor_specs):,} pages</span><h3>부동산 중개보수(복비) 계산기</h3></a>'
+    for fn, ttl, bcat, _, _ in instant_tools:
+        if bcat == "finance":
+            fin_tiles += f'<a class="tile" href="../tools/{esc(fn)}"><span class="badge">즉시 계산기</span><h3>{esc(ttl)}</h3></a>'
+    make_cat_page("finance", "금융·세무·실무 계산기", "2026 연봉·4대보험·대출이자·부동산 중개보수·부가세·엑셀·NCS 실무 계산 도구", fin_tiles)
+
     life_cats = [c for c in pseo_engine.CATEGORIES if c[0] in ("unit", "sizing", "pet", "baby") and by_cat.get(c[0])]
-    make_cat_page("life", "생활·변환 도구", "단위·해외직구 사이즈·반려동물·임신육아 계산기", "".join(f'<a class="tile" href="../{esc(by_cat[c[0]][0]["rel_path"])}"><span class="badge">{len(by_cat[c[0]]):,} pages</span><h3>{esc(c[1])}</h3></a>' for c in life_cats))
-    make_cat_page("medical", "K-메디컬 · 건강검진", "2026 한국 종합건강검진·치과·안과·부가세 정책 안내", "".join(f'<a class="tile" href="../{esc(r)}"><span class="badge">K-Medical</span><h3>{esc(t)}</h3></a>' for r, bc, t, _ in MEDICAL_BEAUTY_PAGES if bc == "medical"))
+    life_tiles = "".join(f'<a class="tile" href="../{esc(by_cat[c[0]][0]["rel_path"])}"><span class="badge">{len(by_cat[c[0]]):,} pages</span><h3>{esc(c[1])}</h3></a>' for c in life_cats)
+    if bmi_specs:
+        life_tiles += f'<a class="tile" href="../{esc(bmi_specs[0]["rel_path"])}"><span class="badge">{len(bmi_specs):,} pages</span><h3>BMI 체질량 · 기초대사량(BMR) 계산기</h3></a>'
+    for fn, ttl, bcat, _, _ in instant_tools:
+        if bcat == "life":
+            life_tiles += f'<a class="tile" href="../tools/{esc(fn)}"><span class="badge">즉시 도구</span><h3>{esc(ttl)}</h3></a>'
+    make_cat_page("life", "생활·변환 도구", "단위·사이즈·반려동물·임신육아·BMI·글자수·디데이·수면·비밀번호 도구", life_tiles)
+    make_cat_page("medical", "K-메디컬 · 건강검진", "2026 한국 종합건강검진·치과·안과·부가세 정책 안내", '<a class="tile" href="../kmedical/index.html"><span class="badge">K-Medical 종합</span><h3>2026 K-메디컬 종합 허브 · 외국인 의료 안내</h3></a>' + "".join(f'<a class="tile" href="../{esc(r)}"><span class="badge">K-Medical</span><h3>{esc(t)}</h3></a>' for r, bc, t, _ in MEDICAL_BEAUTY_PAGES if bc == "medical"))
     make_cat_page("beauty", "성형 · 피부 · 뷰티", "2026 한국 성형·피부과 리프팅·레이저·K-뷰티 가이드", "".join(f'<a class="tile" href="../{esc(r)}"><span class="badge">Beauty</span><h3>{esc(t)}</h3></a>' for r, bc, t, _ in MEDICAL_BEAUTY_PAGES if bc == "beauty"))
     glob_cats = [c for c in pseo_engine.CATEGORIES if c[0] in ("timezone", "visa_photo", "kname") and by_cat.get(c[0])]
     glob_tiles = "".join(f'<a class="tile" href="../{esc(by_cat[c[0]][0]["rel_path"])}"><span class="badge">{len(by_cat[c[0]]):,} pages</span><h3>{esc(c[1])}</h3></a>' for c in glob_cats) + '<a class="tile" href="../global/travel-kr.html"><span class="badge">Travel</span><h3>2026 방한 택스리펀·교통·환전 가이드</h3></a>'
@@ -660,7 +692,7 @@ def main():
         out_p.write_text(render_real_pseo_page(sp, by_cat[sp["cat"]], cfg), encoding="utf-8")
         all_urls.append(sp["rel_path"])
 
-    all_urls.extend(render_medical_beauty_and_cats(exams, by_cat, cfg))
+    # Deferred category rendering until extra_specs & instant_tools are ready
     # 7-language hubs + hreflang SEO pages (EN / ZH-CN / ZH-TW / JA / ES / VI)
     all_urls.extend(global_7lang_engine.render_7lang_pages(OUT_DIR, cfg["github_pages_url"].rstrip("/"), CSS, contact_bar, cfg))
     # 3 extra high-RPM math engines (Loan 600p + Real Estate Fee 400p + BMI/BMR 500p)
@@ -704,6 +736,7 @@ def main():
 <main><div class="ad-container" data-slot="top"></div><article class="card"><span class="badge">즉시 계산 도구</span><h1>{esc(title)}</h1>{body_ui}</article><div class="ad-container" data-slot="bottom"></div></main>{contact_bar(cfg, "ko", "../")}<script>{js_code}</script><script src="../assets/ads-config.js" defer></script></body></html>"""
         (tdir / fn).write_text(th, encoding="utf-8")
         all_urls.append(f"tools/{fn}")
+    all_urls.extend(render_medical_beauty_and_cats(exams, by_cat, cfg, extra_specs=extra_specs, instant_tools=instant_tools))
     # Root index.html (Clean Naver-style 6-big-category portal)
     naver_root = Path("artifacts/file_generation/ttl=63d/output/main_hub_live_preview.html")
     # Build real live-linked Naver-style index.html pointing directly to cat/*.html and cbt/*/index.html
@@ -717,18 +750,24 @@ def main():
     ]
     sc_html = "".join(f'<a class="tile" style="text-align:center;padding:12px 6px" href="{href}"><div style="font-size:22px">{ico}</div><div style="font-size:13px;font-weight:800;margin-top:4px">{nm}</div></a>' for _, ico, nm, _, href in big6)
     dir_html = "".join(f'<a class="tile" href="{href}"><span class="badge">{nm}</span><h3>{ico} {nm}</h3><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">{ds}</p></a>' for _, ico, nm, ds, href in big6)
-    search_items = [{"t": e["title"], "tag": e.get("category","CBT"), "u": f"cbt/{e['slug']}/index.html"} for e in exams] + [{"t": t, "tag": bc, "u": r} for r, bc, t, _ in MEDICAL_BEAUTY_PAGES] + [{"t": c[1], "tag": "도구", "u": by_cat[c[0]][0]["rel_path"]} for c in pseo_engine.CATEGORIES if by_cat.get(c[0])]
+    extra_search = []
+    for pref, label, tag in [("loan/", "대출이자 · 원리금균등 상환 계산기", "금융·세무"), ("realtor/", "부동산 중개보수(복비) 계산기", "금융·세무"), ("health/", "BMI 체질량 · 기초대사량(BMR) 계산기", "생활·변환")]:
+        hit = next((s for s in extra_specs if s["rel_path"].startswith(pref)), None)
+        if hit:
+            extra_search.append({"t": label, "tag": tag, "u": hit["rel_path"]})
+    tool_search = [{"t": ttl, "tag": "즉시 도구", "u": f"tools/{fn}"} for fn, ttl, _, _, _ in instant_tools]
+    search_items = [{"t": e["title"], "tag": e.get("category","CBT"), "u": f"cbt/{e['slug']}/index.html"} for e in exams] + [{"t": t, "tag": bc, "u": r} for r, bc, t, _ in MEDICAL_BEAUTY_PAGES] + [{"t": c[1], "tag": "도구", "u": by_cat[c[0]][0]["rel_path"]} for c in pseo_engine.CATEGORIES if by_cat.get(c[0])] + extra_search + tool_search
     s_json = json.dumps(search_items, ensure_ascii=False).replace("</", "<\/")
     root_html = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(cfg["site_name"])}</title><style>{CSS}.big6{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}}@media(max-width:640px){{.big6{{grid-template-columns:repeat(3,1fr)}}}}.sbox{{display:flex;border:2px solid #03c75a;border-radius:999px;padding:4px 6px 4px 16px;background:#fff;max-width:680px;margin:0 auto}}.sbox input{{flex:1;border:none;outline:none;font-size:15px}}.sres{{max-width:680px;margin:6px auto 0;background:#fff;border:1px solid var(--line);border-radius:12px;display:none}}.sres a{{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f1f5f9;font-size:13.5px}}</style></head><body data-cat="home">
 <div class="top"><strong>{esc(cfg["site_name"])}</strong><div class="top-nav"><a href="lang/en/index.html">EN</a><a href="lang/zh-cn/index.html">简体</a><a href="lang/zh-tw/index.html">繁體</a><a href="lang/ja/index.html">日本語</a><a href="lang/es/index.html">ES</a><a href="lang/vi/index.html">VI</a><a href="contact.html">제휴</a></div></div>
 <main>
-  <div style="text-align:center;margin:10px 0 16px"><h1 style="font-size:26px;margin-bottom:12px">{esc(cfg["site_name"])}</h1><div class="sbox"><input id="q" type="search" placeholder="시험 종목, 계산기, 메디컬·성형·뷰티 검색"><button class="btn primary" style="background:#03c75a;border-color:#03c75a;border-radius:999px" type="button">검색</button></div><div id="sr" class="sres"></div></div>
+  <div style="text-align:center;margin:10px 0 16px"><h1 style="font-size:26px;margin-bottom:12px">{esc(cfg["site_name"])}</h1><div class="sbox"><input id="q" type="search" placeholder="시험 종목, 계산기, 메디컬·성형·뷰티 검색"><button id="sbtn" class="btn primary" style="background:#03c75a;border-color:#03c75a;border-radius:999px" type="button">검색</button></div><div id="sr" class="sres"></div></div>
   <div class="big6">{sc_html}</div>
   <div class="ad-container" data-slot="top"></div>
   <section class="card"><h2>카테고리별 바로가기</h2><div class="grid">{dir_html}</div></section>
   <div class="ad-container" data-slot="bottom"></div>
 </main>{contact_bar(cfg, "ko", "")}
-<script>const S={s_json};const q=document.getElementById('q'),sr=document.getElementById('sr');q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();if(!v){{sr.style.display='none';return;}}const h=S.filter(x=>(x.t+' '+x.tag).toLowerCase().includes(v)).slice(0,12);sr.innerHTML=h.map(x=>'<a href="'+x.u+'"><span>'+x.t+'</span><span class="badge">'+x.tag+'</span></a>').join('')||'<div style="padding:10px 14px;font-size:13px">검색 결과 없음</div>';sr.style.display='block';}});</script>
+<script>const S={s_json};const q=document.getElementById('q'),sr=document.getElementById('sr'),sbtn=document.getElementById('sbtn');function doSearch(){{const v=q.value.trim().toLowerCase();if(!v){{sr.style.display='none';return;}}const h=S.filter(x=>(x.t+' '+x.tag).toLowerCase().includes(v)).slice(0,15);sr.innerHTML=h.map(x=>'<a href="'+x.u+'"><span>'+x.t+'</span><span class="badge">'+x.tag+'</span></a>').join('')||'<div style="padding:10px 14px;font-size:13px">검색 결과 없음</div>';sr.style.display='block';}}q.addEventListener('input',doSearch);q.addEventListener('keydown',e=>{{if(e.key==='Enter'){{e.preventDefault();doSearch();}}}});if(sbtn)sbtn.addEventListener('click',doSearch);</script>
 <script src="assets/ads-config.js" defer></script></body></html>'''
     (OUT_DIR / "index.html").write_text(root_html, encoding="utf-8")
     # Skip old root_html block

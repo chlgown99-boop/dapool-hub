@@ -785,7 +785,13 @@ function run(){{
   const m=(Number(wAnn.value)||0)*10000/12, dep=Math.max(1,Number(wDep.value)||1);
   const np=Math.round(Math.min(Math.max(m,410000),6590000)*0.0475);
   const hi=Math.min(Math.round(m*0.03595),4591740), ltc=Math.round(hi*0.1314), ei=Math.round(m*0.009);
-  const tax=Math.round(Math.max(0,m-np-hi-ltc-ei-dep*125000)*0.08*1.1);
+  const tb=Math.max(0,m-np-hi-ltc-ei-dep*125000);
+  let inc=0;
+  if(tb<=1200000) inc=Math.round(tb*0.03);
+  else if(tb<=3500000) inc=Math.round(36000+(tb-1200000)*0.09);
+  else if(tb<=7000000) inc=Math.round(243000+(tb-3500000)*0.17);
+  else inc=Math.round(838000+(tb-7000000)*0.26);
+  const tax=inc+Math.round(inc*0.1);
   const net=Math.round(m-np-hi-ltc-ei-tax);
   wOut.textContent='예상 월 실수령액: '+net.toLocaleString()+'원 (4대보험+세금 공제 '+(np+hi+ltc+ei+tax).toLocaleString()+'원)';
 }}
