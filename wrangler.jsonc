@@ -1,0 +1,15 @@
+{
+  "name": "modesty-engine",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/modesty-engine.js",
+      "/modesty_engine.js",
+      "/widgets-2-7.js",
+      "/api/*"
+    ]
+  }
+}
